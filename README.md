@@ -39,3 +39,7 @@ The instrumentation checks are intended for a dedicated Android emulator and exe
 Verified on Android 15 in portrait and landscape: fixed card bounds, fifteen visible apps, scrolling, Back, independent slots, upgrade preference keys, recreation, default Home navigation and absence of a notification listener. Physical e-ink panel refresh and manufacturer battery policies may differ.
 
 Personal wallpapers, device backups, notification history, local screenshots and signing keys are excluded from this repository.
+
+## License
+
+Copyright (C) 2026 Vladimyr Merci. Licensed under the GNU General Public License v3.0 (GPL-3.0-only). See [LICENSE](LICENSE).
