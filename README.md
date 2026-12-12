@@ -5,14 +5,15 @@ A compact, monochrome Android launcher panel designed for the AINOTE 2 e-ink tab
 - All Apps, three pinned apps, and the tablet's default Home screen.
 - Five Favorites above the five most recent apps.
 - A fifteen-app grid that scrolls inside the same fixed-size card, with Back navigation.
-- Dark backgrounds, larger text, and no slide/fade transitions.
+- White background by default, black text and icons, larger text, and no slide/fade transitions.
+- An optional black background with an e-ink ghosting warning in the setup screen.
 - No notification-reading feature or notification-access request.
 
 Tap an empty slot to choose an installed app. Hold a chosen app to replace or remove it. The draggable edge tab keeps the panel within reach.
 
 ## Interface preview
 
-Side Tab running on the AINOTE 2 tablet.
+Side Tab running on the AINOTE 2 tablet with the optional dark background. New installations default to white.
 
 ![Side Tab AINOTE 2 on the tablet, showing All Apps, pinned apps, Home, Favorites and Recent Apps](docs/images/ainote2-tablet.png)
 
@@ -31,6 +32,12 @@ By default, the build generates a local debug key in ignored `.local/`. To updat
 ## Use
 
 Install the APK, open Side Tab AINOTE 2, allow Display over other apps and start the tab. Optional Usage Access supplies recent apps. Optional Accessibility supplies the lock-screen handle; normal device unlocking is still required. Android's own foreground-service indicator is separate from notification-reading access.
+
+### Appearance
+
+Before starting the tab, choose **White background (recommended)** or **Black background** on the app's setup screen. White is the default, including when updating from an older version that had no theme setting. Your selection is saved and applies to the launcher, All Apps, app chooser and setup screen. Both themes use contrasting text, monochrome icons and a visible card border.
+
+Black backgrounds can leave ghosting or artifacts on e-ink screens. You may need to refresh the display after using the tab. White does not guarantee that the physical display will never need a refresh.
 
 ### AINOTE 2 per-app overlay settings
 
@@ -56,7 +63,7 @@ Use an alternative file manager that allows overlays instead. Enable its per-app
 ./checks/build.sh
 ```
 
-The instrumentation checks are intended for a dedicated Android emulator and exercise app choices and navigation. Build and install the app and `checks/CardFlowCheck.apk` on that emulator, then run `LauncherCheck` and `LauncherSlotsCheck` under the `dev.vlad.ainote2sidetab.tests` package.
+The instrumentation checks are intended for a dedicated Android emulator and exercise app choices and navigation. Build and install the app and `checks/CardFlowCheck.apk` on that emulator, then run `ThemeCheck`, `LauncherCheck` and `LauncherSlotsCheck` under the `dev.vlad.ainote2sidetab.tests` package.
 
 Verified on Android 15 in portrait and landscape: fixed card bounds, fifteen visible apps, scrolling, Back, independent slots, upgrade preference keys, recreation, default Home navigation and absence of a notification listener. Physical e-ink panel refresh and manufacturer battery policies may differ.
 

@@ -6,7 +6,7 @@ source "$SIDE_TAB_ROOT/tools/env.sh"
 mkdir -p release
 python3 - <<'PY'
 import xml.etree.ElementTree as E
-A='{http://schemas.android.com/apk/res/android}';E.register_namespace('android',A);tree=E.parse('app/AndroidManifest.xml');root=tree.getroot();root.set(A+'versionCode','2');root.set(A+'versionName','1.1-ainote2')
+A='{http://schemas.android.com/apk/res/android}';E.register_namespace('android',A);tree=E.parse('app/AndroidManifest.xml');root=tree.getroot();root.set(A+'versionCode','3');root.set(A+'versionName','1.2-ainote2')
 for permission in list(root.findall('uses-permission')):
  if permission.get(A+'name')=='android.permission.MANAGE_EXTERNAL_STORAGE':root.remove(permission)
 E.SubElement(root,'supports-screens',{A+'smallScreens':'true',A+'normalScreens':'true',A+'largeScreens':'true',A+'xlargeScreens':'true',A+'anyDensity':'true'})
