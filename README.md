@@ -12,11 +12,9 @@ Tap an empty slot to choose an installed app. Hold a chosen app to replace or re
 
 ## Interface preview
 
-Rendered from the current app with example app selections.
+Side Tab running on the AINOTE 2 tablet.
 
-| Launcher | All Apps |
-| --- | --- |
-| ![Launcher with three pinned apps, Favorites and Recent Apps](docs/images/launcher.png) | ![All Apps showing fifteen apps with Back navigation](docs/images/all-apps.png) |
+![Side Tab AINOTE 2 on the tablet, showing All Apps, pinned apps, Home, Favorites and Recent Apps](docs/images/ainote2-tablet.png)
 
 ## Build
 
