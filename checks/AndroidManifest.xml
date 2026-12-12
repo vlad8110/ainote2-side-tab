@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest xmlns:ns0="http://schemas.android.com/apk/res/android" package="dev.vlad.ainote2sidetab.tests"><uses-sdk ns0:minSdkVersion="33" ns0:targetSdkVersion="36" /><instrumentation ns0:name="dev.vlad.ainote2sidetab.LauncherCheck" ns0:targetPackage="dev.vlad.ainote2sidetab" /><application ns0:label="AINOTE launcher checks" ns0:allowBackup="false" /><instrumentation ns0:name="dev.vlad.ainote2sidetab.LauncherSlotsCheck" ns0:targetPackage="dev.vlad.ainote2sidetab" /></manifest>

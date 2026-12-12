@@ -1,0 +1,27 @@
+package dev.vlad.ainote2sidetab;
+import android.app.*;import android.content.*;import android.graphics.Color;import android.net.Uri;import android.os.*;import android.provider.Settings;import android.view.*;import android.widget.*;
+/** Fresh-install entry point for the standalone tablet package. */
+public final class TabletSetupActivity extends Activity {
+ int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
+ @Override public void onCreate(Bundle state){super.onCreate(state);getWindow().setStatusBarColor(0xff101820);getWindow().setNavigationBarColor(0xff101820);}
+ @Override public void onResume(){super.onResume();showSetup();}
+ TextView text(String value,int size,int color){TextView v=new TextView(this);v.setText(value);v.setTextSize(size+2);v.setTextColor(color);v.setPadding(0,dp(8),0,dp(8));return v;}
+ void action(LinearLayout content,String label,String explanation,Runnable run){Button button=new Button(this);button.setText(label);button.setAllCaps(false);button.setTextSize(16);button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.WHITE));button.setTextColor(Color.BLACK);button.setOnClickListener(v->run.run());content.addView(button,new LinearLayout.LayoutParams(-1,dp(52)));if(!explanation.isEmpty())content.addView(text(explanation,13,0xffb9c6cc));}
+ void settings(String action,boolean ownPackage){try{Intent intent=new Intent(action);if(ownPackage)intent.setData(Uri.parse("package:"+getPackageName()));startActivity(intent);}catch(ActivityNotFoundException e){Toast.makeText(this,"Open this app’s permissions in Android Settings.",Toast.LENGTH_LONG).show();}}
+ void showSetup(){
+  ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(0xff101820);scroll.setOnApplyWindowInsetsListener((v,insets)->{android.graphics.Insets bars=insets.getInsets(WindowInsets.Type.systemBars()|WindowInsets.Type.displayCutout());v.setPadding(bars.left,bars.top,bars.right,bars.bottom);return insets;});
+  FrameLayout frame=new FrameLayout(this);scroll.addView(frame,new ScrollView.LayoutParams(-1,-2));LinearLayout content=new LinearLayout(this);content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(24),dp(20),dp(24),dp(28));frame.addView(content,new FrameLayout.LayoutParams(Math.min(dp(640),getResources().getDisplayMetrics().widthPixels),-2,Gravity.TOP|Gravity.CENTER_HORIZONTAL));
+  content.addView(text("Side Tab AINOTE 2",30,Color.WHITE));content.addView(text("All your apps, favorites and recent apps within reach.",16,0xffb9d6df));
+  boolean overlay=Settings.canDrawOverlays(this);boolean running=EdgeTabService.running.get()!=null;
+  content.addView(text(running?"Tab is running. Drag it up or down the right edge.":overlay?"Ready to start the side tab.":"Allow display over other apps to show the side tab.",14,0xffa9dce7));
+  action(content,"Start side tab","",()->{if(!Settings.canDrawOverlays(this)){settings(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,true);return;}try{startForegroundService(new Intent(this,EdgeTabService.class));Toast.makeText(this,"Side tab started",Toast.LENGTH_SHORT).show();finish();}catch(RuntimeException e){Toast.makeText(this,"Could not start. Check app permissions and try again.",Toast.LENGTH_LONG).show();}});
+  action(content,"Open launcher","Open All Apps, pinned apps, Favorites and Recent Apps without enabling the floating tab.",()->startActivity(new Intent(this,ShortcutMenuActivity.class)));
+  action(content,"Display over other apps",overlay?"Allowed. This lets the tab float above other apps.":"Required for the floating edge tab.",()->settings(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,true));
+  action(content,"Recent apps access",RecentApps.permitted(this)?"Enabled. The edge panel can show your five recent apps.":"Optional. Usage Access supplies the recent-app icons.",()->settings(Settings.ACTION_USAGE_ACCESS_SETTINGS,true));
+  action(content,"Lock-screen tab","Optional. Enable Side Tab on lock screen in Accessibility. Your normal unlock is still required before opening cards.",()->settings(Settings.ACTION_ACCESSIBILITY_SETTINGS,false));
+  action(content,"App settings","Use Android App info for battery restrictions or Allow restricted settings if accessibility access is blocked after installation.",()->settings(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,true));
+  action(content,"Stop side tab","",()->{getSharedPreferences("edge-tab",0).edit().putBoolean("enabled",false).apply();stopService(new Intent(this,EdgeTabService.class));showSetup();});
+  content.addView(text("Use Add app to choose three pinned apps and five favorites. Hold a selected app to change or remove it. All Apps opens in the same card; Back returns to your favorites. Home opens the tablet’s default home screen. This edition does not request notification access.",13,0xffb9c6cc));
+  TabletAppearance.apply(this,scroll);setContentView(scroll);scroll.requestApplyInsets();
+ }
+}
