@@ -32,6 +32,22 @@ By default, the build generates a local debug key in ignored `.local/`. To updat
 
 Install the APK, open Side Tab AINOTE 2, allow Display over other apps and start the tab. Optional Usage Access supplies recent apps. Optional Accessibility supplies the lock-screen handle; normal device unlocking is still required. Android's own foreground-service indicator is separate from notification-reading access.
 
+### AINOTE 2 per-app overlay settings
+
+Granting **Display over other apps** to Side Tab may not be enough on the AINOTE 2. The tablet also has per-app controls for whether the floating tab can appear over an app. Some apps default to **Not allowed**, even after Side Tab's main overlay permission has been enabled.
+
+1. Open the tablet's **Settings** and find its draw-over/overlay controls for individual apps.
+2. Check each app where you want the tab to remain available.
+3. Change **Not allowed** to **Allowed** for each supported app. Repeat this check for newly installed apps if the tab disappears when you open them.
+
+The wording and location of these controls can vary with the tablet's firmware.
+
+### Built-in Files app
+
+On the reported AINOTE 2 setup, the built-in **Files** app blocks the floating tab and does not offer a working option to allow it. The tab will not be visible while that app is open.
+
+Use an alternative file manager that allows overlays instead. Enable its per-app overlay setting if needed, then pin that file manager or add it to Favorites so you can open it directly instead of the built-in Files app.
+
 ## Checks
 
 ```sh
